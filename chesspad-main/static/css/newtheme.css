@@ -1,0 +1,370 @@
+/* =========================================================
+   ChessPad — Dark Walnut theme (TEST VERSION)
+   Loaded AFTER style.css, so it only overrides it.
+   To go back to the old look: delete the two lines in
+   index.html that mention "newtheme.css" and the fonts.
+   Images used here live in  static/img/
+   ========================================================= */
+
+/* ---------- 1) COLOUR PALETTE (change here, site follows) ---------- */
+:root {
+  --cp-bg:     #1a110c;
+  --cp-bg-2:   #241810;
+  --cp-card:   #2b1d14;
+  --cp-line:   rgba(232, 201, 165, 0.18);
+  --cp-tan:    #e8c9a5;
+  --cp-cream:  #f1dfc4;
+  --cp-text:   #eddcc6;
+  --cp-muted:  #b6a089;
+  --cp-steel:  #8f97ab;
+  --cp-ink:    #2a1b13;
+  --cp-serif:  "Cormorant Garamond", "DM Serif Display", Georgia, serif;
+  --cp-sans:   "DM Sans", "Inter", system-ui, sans-serif;
+}
+
+/* Re-map the variables style.css already uses.
+   ":not(.arena-mode)" = the live chess board page keeps its own look. */
+body:not(.arena-mode) {
+  --bg: var(--cp-bg);
+  --bg-subtle: var(--cp-bg-2);
+  --surface: var(--cp-card);
+  --surface-alt: rgba(241, 223, 196, 0.07);
+  --surface-beige: var(--cp-bg-2);
+  --surface-hover: rgba(232, 201, 165, 0.08);
+  --border: var(--cp-line);
+  --border-strong: rgba(232, 201, 165, 0.32);
+
+  --text: var(--cp-text);
+  --text-strong: var(--cp-cream);
+  --text-heading: var(--cp-tan);
+  --text-muted: var(--cp-muted);
+
+  --cherry: var(--cp-tan);        /* old red accent -> tan */
+  --cherry-hover: var(--cp-cream);
+  --burgundy: var(--cp-cream);
+  --ivory: var(--cp-cream);
+  --beige: var(--cp-tan);
+  --green: #d9b88f;
+  --amber: #d0a46e;
+  --red: #e59a8a;
+  --live-green: #8fd3a6;
+
+  --font-serif: var(--cp-serif);
+  --font-sans: var(--cp-sans);
+  --radius-lg: 20px;
+  --shadow-sm: 0 10px 24px -14px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- 2) BASE ---------- */
+body:not(.arena-mode) {
+  background:
+    radial-gradient(1100px 560px at 80% -8%, rgba(232, 201, 165, 0.11), transparent 62%),
+    radial-gradient(800px 500px at 0% 40%, rgba(120, 70, 40, 0.10), transparent 60%),
+    var(--cp-bg);
+  color: var(--cp-text);
+}
+:where(body:not(.arena-mode)) a { color: var(--cp-tan); }
+:where(body:not(.arena-mode)) a:hover { color: var(--cp-cream); }
+
+/* ---------- 3) TOP BAR ---------- */
+body:not(.arena-mode) .topbar {
+  background: rgba(26, 17, 12, 0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cp-line);
+  box-shadow: none;
+}
+.brand { font-size: 1.7rem; font-weight: 500; letter-spacing: 0.01em; color: var(--cp-cream); }
+.brand:hover { color: #fff; text-decoration: none; }
+.brand-emblem { box-shadow: 0 0 0 1px var(--cp-line), 0 6px 18px rgba(0, 0, 0, 0.5); }
+.brand-emblem svg rect:first-of-type { fill: #2b1d14; }
+.brand-emblem svg circle { fill: #2b1d14; }
+.brand-emblem svg path:first-of-type { fill: var(--cp-tan); }
+
+.nav-tab { color: var(--cp-text); font-weight: 500; }
+.nav-tab:hover { color: var(--cp-tan); background: transparent; }
+.nav-tab.active { color: var(--cp-tan); border-bottom-color: var(--cp-tan); }
+
+/* ---------- 4) BUTTONS (pill shaped) ---------- */
+.btn {
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cp-text);
+  border: 1px solid var(--cp-line);
+  font-family: var(--cp-sans);
+}
+.btn:hover:not(:disabled) { border-color: var(--cp-tan); background: rgba(232, 201, 165, 0.08); color: var(--cp-cream); }
+.btn-primary {
+  background: var(--cp-tan);
+  color: var(--cp-ink);
+  border-color: var(--cp-tan);
+  font-weight: 600;
+  box-shadow: 0 10px 24px -10px rgba(232, 201, 165, 0.45);
+}
+.btn-primary:hover:not(:disabled) { background: var(--cp-cream); border-color: var(--cp-cream); color: var(--cp-ink); }
+.btn-secondary { background: transparent; color: var(--cp-cream); border-color: var(--cp-tan); }
+.btn-secondary:hover:not(:disabled) { background: rgba(232, 201, 165, 0.12); color: var(--cp-cream); border-color: var(--cp-cream); }
+.btn-danger { background: transparent; color: #e59a8a; border-color: #7d3b30; }
+.btn-danger:hover:not(:disabled) { background: rgba(229, 154, 138, 0.12); color: #f1b3a5; border-color: #e59a8a; }
+.preset-btn.active { background: var(--cp-tan); color: var(--cp-ink); border-color: var(--cp-tan); }
+
+/* ---------- 5) HEADINGS ---------- */
+:where(body:not(.arena-mode)) h1,
+:where(body:not(.arena-mode)) h2,
+:where(body:not(.arena-mode)) h3,
+.page-title, .hero-title {
+  font-family: var(--cp-serif);
+  font-weight: 500;
+  color: var(--cp-tan);
+  letter-spacing: 0.01em;
+}
+.panel-header h2 { font-size: 1.5rem; }
+.panel-header h3 { font-size: 1.3rem; }
+.page-eyebrow,
+.hero-eyebrow {
+  color: var(--cp-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ---------- 6) LANDING HERO (3D look) ---------- */
+.hero-section {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 64px 52px;
+  border: 1px solid var(--cp-line);
+  border-radius: 24px;
+  background:
+    url("../img/hero-king.jpg") right -70px center / auto 108% no-repeat,
+    radial-gradient(520px 380px at 88% 42%, rgba(232, 201, 165, 0.10), transparent 70%),
+    var(--cp-bg);
+  box-shadow: var(--shadow-lg), inset 0 0 140px rgba(0, 0, 0, 0.55);
+}
+.hero-section::before { display: none; }
+.hero-grid { width: 100%; grid-template-columns: 1.05fr 0.95fr; }
+
+/* The old 4x4 mini board is hidden. The empty .hero-visual box on the
+   right is where your friend's 3D model can go later. */
+.hero-board-showcase { display: none; }
+.hero-visual { min-height: 380px; }
+
+.hero-eyebrow { background: transparent; border: 0; padding: 0; gap: 14px; }
+.hero-eyebrow-dot { background: var(--cp-tan); }
+.hero-title {
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  line-height: 1.0;
+  font-weight: 500;
+  color: var(--cp-tan);
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+}
+.hero-title em { font-style: italic; color: var(--cp-steel); }
+.hero-subtitle { color: var(--cp-text); font-size: 1.1rem; max-width: 460px; }
+
+.hero-stats {
+  background: rgba(43, 29, 20, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--cp-line);
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 235, 210, 0.08);
+  max-width: 520px;
+}
+.hero-stat { text-align: center; }
+.hero-stat + .hero-stat { border-left: 1px solid var(--cp-line); }
+.hero-stat-value { font-family: var(--cp-serif); font-size: 2.1rem; color: var(--cp-cream); }
+.hero-stat-label { color: var(--cp-muted); font-size: 0.7rem; letter-spacing: 0.14em; }
+
+/* ---------- 7) PILLARS (3 cards, lift on hover = depth) ---------- */
+.platform-pillars { perspective: 1100px; }
+.pillar-card {
+  background: linear-gradient(180deg, rgba(255, 235, 210, 0.05), transparent 40%), var(--cp-card);
+  border: 1px solid var(--cp-line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 235, 210, 0.07);
+  transform-style: preserve-3d;
+  transition: transform 300ms cubic-bezier(.22, 1, .36, 1), box-shadow 300ms;
+}
+.pillar-card:hover {
+  transform: translateY(-6px) rotateX(5deg);
+  box-shadow: 0 34px 50px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 235, 210, 0.1);
+}
+.pillar-num { color: var(--cp-muted); font-weight: 500; }
+.pillar-card h3 { font-size: 1.45rem; }
+.pillar-card p { color: var(--cp-text); opacity: 0.85; }
+
+/* ---------- 8) PANELS, TABLES, INPUTS ---------- */
+.panel {
+  background: linear-gradient(180deg, rgba(255, 235, 210, 0.04), transparent 35%), var(--cp-card);
+  border: 1px solid var(--cp-line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 235, 210, 0.06);
+  color: var(--cp-text);
+}
+.panel-header { border-bottom-color: var(--cp-line); }
+
+table { color: var(--cp-text); }
+th { color: var(--cp-muted); background: transparent; border-bottom: 1px solid var(--cp-line); }
+td { border-bottom: 1px solid rgba(232, 201, 165, 0.08); }
+tbody tr:hover td { background: rgba(232, 201, 165, 0.05); }
+
+.input, select {
+  background: rgba(241, 223, 196, 0.08);
+  color: var(--cp-cream);
+  border: 1px solid var(--cp-line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: var(--cp-sans);
+}
+select option { background: var(--cp-card); color: var(--cp-cream); }
+textarea.input { border-radius: 14px; }
+.input::placeholder { color: var(--cp-muted); }
+.input:focus, select:focus {
+  background: rgba(241, 223, 196, 0.12);
+  border-color: var(--cp-tan);
+  box-shadow: 0 0 0 3px rgba(232, 201, 165, 0.18);
+}
+label { color: var(--cp-muted); }
+
+code { border-radius: 6px; background: rgba(0, 0, 0, 0.35); color: #e8d3b4; border: 1px solid var(--cp-line); }
+.code-block, pre {
+  background: #140d09;
+  color: #e8d3b4;
+  border: 1px solid var(--cp-line);
+  border-radius: 14px;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 9) CREAM CARDS ("Welcome Back" look) ----------
+   Used by: Teams page forms (register + sign in), "Jump to Match",
+   and the pop-up windows. Inside them we re-define the variables so
+   everything (labels, inputs, inline-styled text) turns dark-on-cream. */
+.panel-beige,
+.modal-card,
+#view-teams .two-col > div:first-child > .panel {
+  --text: #3a2a1f;
+  --text-strong: var(--cp-ink);
+  --text-heading: var(--cp-ink);
+  --text-muted: #6b5443;
+  --border: rgba(42, 27, 19, 0.16);
+  --border-strong: rgba(42, 27, 19, 0.26);
+  --surface-alt: rgba(42, 27, 19, 0.06);
+
+  background: linear-gradient(180deg, #f6e8d0, #ecd5b3);
+  color: var(--cp-ink);
+  border: 1px solid rgba(255, 245, 225, 0.5);
+  box-shadow: 0 34px 60px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.panel-beige h2, .panel-beige h3,
+.modal-card h3,
+#view-teams .two-col > div:first-child > .panel h2 { color: var(--cp-ink); }
+.panel-beige label, .modal-card label,
+#view-teams .two-col > div:first-child > .panel label { color: #5b4636; }
+
+.panel-beige .input, .modal-card .input, .modal-card select,
+#view-teams .two-col > div:first-child > .panel .input {
+  background: #f9eedb;
+  color: var(--cp-ink);
+  border: 1px solid rgba(42, 27, 19, 0.2);
+}
+.panel-beige .input::placeholder, .modal-card .input::placeholder,
+#view-teams .two-col > div:first-child > .panel .input::placeholder { color: #9a826c; }
+.panel-beige .input:focus, .modal-card .input:focus,
+#view-teams .two-col > div:first-child > .panel .input:focus {
+  background: #fff8ea;
+  border-color: var(--cp-ink);
+  box-shadow: 0 0 0 3px rgba(42, 27, 19, 0.12);
+}
+.panel-beige code, .modal-card code,
+#view-teams .two-col > div:first-child > .panel code {
+  background: rgba(42, 27, 19, 0.08);
+  color: var(--cp-ink);
+  border-color: rgba(42, 27, 19, 0.15);
+}
+
+/* buttons on cream = dark brown pill, like the mockup's "Log In" */
+.panel-beige .btn, .modal-card .btn,
+#view-teams .two-col > div:first-child > .panel .btn {
+  color: var(--cp-ink);
+  border-color: rgba(42, 27, 19, 0.3);
+}
+.panel-beige .btn:hover:not(:disabled), .modal-card .btn:hover:not(:disabled) {
+  background: rgba(42, 27, 19, 0.08);
+  border-color: var(--cp-ink);
+  color: var(--cp-ink);
+}
+.panel-beige .btn-primary, .modal-card .btn-primary,
+#view-teams .two-col > div:first-child > .panel .btn-primary,
+#view-teams .two-col > div:first-child > .panel .btn-secondary {
+  background: #2b1b12;
+  color: var(--cp-cream);
+  border-color: #2b1b12;
+  box-shadow: 0 12px 22px -10px rgba(43, 27, 18, 0.7);
+}
+.panel-beige .btn-primary:hover:not(:disabled), .modal-card .btn-primary:hover:not(:disabled),
+#view-teams .two-col > div:first-child > .panel .btn-primary:hover:not(:disabled),
+#view-teams .two-col > div:first-child > .panel .btn-secondary:hover:not(:disabled) {
+  background: #44291a;
+  color: #fff;
+  border-color: #44291a;
+}
+.modal-card .btn-danger { color: #a3372a; border-color: #a3372a; }
+
+.modal-card { border-radius: 20px; }
+.modal-backdrop { background: rgba(10, 6, 3, 0.7); backdrop-filter: blur(4px); }
+
+/* ---------- 10) PAGE BANNERS (Standings / Teams / API) ---------- */
+#view-standings .page-header,
+#view-teams .page-header,
+#view-api .page-header {
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  align-items: center;
+  padding: 40px 44px;
+  margin-bottom: 26px;
+  border: 1px solid var(--cp-line);
+  border-radius: 22px;
+  background-color: var(--cp-bg);
+  background-repeat: no-repeat;
+  box-shadow: var(--shadow-md), inset 0 0 90px rgba(0, 0, 0, 0.5);
+}
+#view-teams .page-header {
+  background-image: url("../img/banner-knight.jpg");
+  background-position: right center;
+  background-size: auto 115%;
+}
+#view-api .page-header {
+  background-image: url("../img/banner-king-blur.jpg");
+  background-position: right center;
+  background-size: auto 130%;
+}
+#view-standings .page-header {
+  background-image: url("../img/banner-king-blur.jpg");
+  background-position: right center;
+  background-size: auto 130%;
+}
+.page-title { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; }
+.page-subtitle { color: var(--cp-text); opacity: 0.85; font-size: 1.02rem; max-width: 520px; }
+
+/* inline-styled result boxes (team key etc.) */
+#reg-team-result { color: var(--cp-ink); }
+
+/* ---------- 11) FOOTER ---------- */
+.site-footer, .site-footer a { color: var(--cp-muted); }
+.site-footer a:hover { color: var(--cp-tan); }
+
+/* ---------- 12) PHONES ---------- */
+@media (max-width: 820px) {
+  .hero-section { padding: 36px 22px; min-height: 0;
+    background:
+      linear-gradient(180deg, rgba(26,17,12,.55), rgba(26,17,12,.95) 70%),
+      url("../img/hero-king.jpg") right top / auto 60% no-repeat,
+      var(--cp-bg-2); }
+  .hero-visual { display: none; }
+  #view-standings .page-header, #view-teams .page-header, #view-api .page-header { padding: 28px 22px; background-size: auto 70%; }
+}
