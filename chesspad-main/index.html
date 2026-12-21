@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="static/css/style.css" />
   <link rel="stylesheet" href="static/css/newtheme.css" />
+  <link rel="stylesheet" href="static/css/arena3d.css" />
+  <script type="importmap">{"imports":{"three":"./static/js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
   <header class="topbar">
@@ -703,6 +705,20 @@
 
           <div class="board-wrapper">
             <div id="chessboard" class="chessboard"></div>
+            <div id="arena3d-host" class="arena3d-host" aria-label="3D chess board. Drag to rotate, scroll or pinch to zoom."></div>
+            <div id="arena-settings" class="arena-settings hidden">
+              <h4>Arena settings</h4>
+              <label>Display quality
+                <select id="arena-quality">
+                  <option value="high">High · 3D</option>
+                  <option value="low">Low · 3D</option>
+                  <option value="2d">Low data · 2D</option>
+                </select>
+              </label>
+              <label>Show coordinates <input type="checkbox" id="arena-coords" checked /></label>
+              <button type="button" id="arena-reset-cam" class="btn btn-sm">Reset camera</button>
+              <p class="hint">Drag to rotate the 3D board. Scroll or pinch to zoom.</p>
+            </div>
             <div id="promo-modal" class="promo-modal hidden">
               <div class="promo-choices"></div>
             </div>
@@ -729,6 +745,11 @@
               <button id="btn-nav-live" class="btn btn-sm btn-primary" title="Live">Live &gt;|</button>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <div class="view-toggle" role="group" aria-label="Board view">
+                <button type="button" id="btn-view-3d" class="btn btn-sm active">3D</button>
+                <button type="button" id="btn-view-2d" class="btn btn-sm">2D</button>
+                <button type="button" id="btn-arena-settings" class="btn btn-sm" title="Arena settings" aria-label="Arena settings">&#9881;</button>
+              </div>
               <button id="btn-copy-fen" class="btn btn-sm">Copy FEN</button>
               <button id="btn-undo" class="btn btn-sm hidden">Undo</button>
               <button id="btn-draw-offer" class="btn btn-sm hidden">Draw</button>
@@ -809,5 +830,6 @@
   <script src="static/js/clock.js"></script>
   <script src="static/js/api.js"></script>
   <script src="static/js/app.js"></script>
+  <script type="module" src="static/js/arena3d.js"></script>
 </body>
 </html>
